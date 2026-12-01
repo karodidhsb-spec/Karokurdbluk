@@ -1,4 +1,5 @@
-name: Build KurdBlock AI APK
+
+name: Build KurdBlock AI Vision 0.3
 
 on:
   workflow_dispatch:
@@ -24,12 +25,13 @@ jobs:
           gradle-version: "8.9"
 
       - name: Extract project
-        run: unzip -q "KurdBlockAI_Vision_0_2.zip" -d source
+        run: unzip -q "KurdBlockAI_Vision_0_3.zip" -d source
 
       - name: Build APK
         run: gradle --no-daemon -p source/KurdBlockAI assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
-          name: KurdBlockAI-APK
+          name: KurdBlockAI-Vision-0.3-APK
           path: source/KurdBlockAI/app/build/outputs/apk/debug/app-debug.apk
+          
