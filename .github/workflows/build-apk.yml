@@ -24,8 +24,7 @@ jobs:
           gradle-version: "8.9"
 
       - name: Extract project
-        run: unzip -q KurdBlockAI_Fresh.zip -d source
-
+        run: unzip -q 'KurdBlockAI_Fresh(1).zip' -d source
       - name: Build APK
         run: gradle --no-daemon -p source/KurdBlockAI assembleDebug
 
